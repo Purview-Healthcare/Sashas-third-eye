@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PCC Calls &middot; Sasha&rsquo;s Third Eye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@800&amp;display=swap" />
+<script>/* apply saved theme before first paint (the same key as the other two pages) */(function(){var p='system';try{p=localStorage.getItem('s3-theme')||'system';}catch(e){}
+var d=p==='dark'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-theme-pref',p);})();</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23194E68%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2314245A%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23101155%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2327DA97%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2320C6CF%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.18%29%22%20stroke-width%3D%225.5%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a%29%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22105.6%20131.9%22%20transform%3D%22rotate%28-90%2032%2032%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238.5%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20font-size%3D%2218%22%20fill%3D%22%23FFFFFF%22%20letter-spacing%3D%22-.5%22%3ES3%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23194E68%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2314245A%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23101155%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2327DA97%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2320C6CF%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.18%29%22%20stroke-width%3D%225.5%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2221%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a%29%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%22105.6%20131.9%22%20transform%3D%22rotate%28-90%2032%2032%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2238.5%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20font-size%3D%2218%22%20fill%3D%22%23FFFFFF%22%20letter-spacing%3D%22-.5%22%3ES3%3C/text%3E%3C/svg%3E" />
+<style>
+  /* PCC Calls: totals from the PCC call report (calls, callbacks, appointments, audits).
+     Numbers only. The file this page reads holds no patient names, phone numbers or call text.
+     Tokens and components follow index.html so the three areas read as one product. */
+  :root{
+    --bg:#F3F6FA; --panel:#FFFFFF; --panel-2:#EDF1F7;
+    --border:#DCE3EE; --border-soft:#EDF1F7;
+    --text:#111B4D; --text-dim:#56618C; --text-faint:#6A7499;
+    --good:#127A4D; --good-dim:#E2F5EA; --warn:#935300; --warn-dim:#FDF0D7; --bad:#BA2340; --bad-dim:#FDE7EB;
+    --accent:#4636C8; --accent-dim:#EEEBFC; --navy:#16156A; --label:#3D4874; --note:#56618C;
+    --radius:8px;
+    --mono: ui-monospace,'SF Mono','Consolas','Segoe UI Mono',Menlo,monospace;
+    --sans: 'Poppins',-apple-system,'Segoe UI','Inter',Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(17,27,77,.06),0 1px 3px rgba(17,27,77,.04);
+    --grad:linear-gradient(120deg,#27DA97 0%,#23D0B4 50%,#20C6CF 100%); --on-grad:#08163F;
+    --app-bg:radial-gradient(110% 75% at 4% -10%,rgba(45,224,157,.18) 0%,rgba(45,224,157,0) 48%),radial-gradient(110% 75% at 100% -4%,rgba(75,63,209,.13) 0%,rgba(75,63,209,0) 46%),linear-gradient(180deg,#F7F9FC 0%,#F3F6FA 55%,#EEF2F8 100%);
+    --ring-track:#E3E7F3;
+    /* chart series: answered, missed, outbound (checked for colour-blind separation) */
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --axis:#c2c7cf;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#081A33; --panel:#0F2648; --panel-2:#143059;
+    --border:#24467A; --border-soft:#1A3762;
+    --text:#EEF5FB; --text-dim:#B6C9E0; --text-faint:#8BA0BE;
+    --good:#7FD89B; --good-dim:rgba(127,216,155,.14); --warn:#F5C062; --warn-dim:rgba(245,192,98,.14); --bad:#FF7D8E; --bad-dim:rgba(255,125,142,.13);
+    --accent:#3FCDB4; --accent-dim:rgba(63,205,180,.14); --navy:#FFFFFF; --label:#B6C9E0; --note:#8BA0BE;
+    --shadow:0 1px 2px rgba(2,8,20,.45),0 1px 3px rgba(2,8,20,.35);
+    --grad:linear-gradient(120deg,#3FCDB4 0%,#2BB39C 100%); --on-grad:#061A33;
+    --app-bg:linear-gradient(180deg,#0C2244 0%,#081A33 420px);
+    --ring-track:#24467A; --band:#1C3F7A;
+    --arc:radial-gradient(circle at 100% 0%,transparent 0 205px,#1C3F7A 206px 222px,transparent 223px 232px,#2BB39C 233px 262px,transparent 263px);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --axis:#474f5c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{min-height:100vh;background:var(--app-bg) no-repeat,var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .main{max-width:1500px;margin:0 auto;padding:22px 32px 60px;}
+  .masthead{margin:0 0 16px;padding:4px 0 16px;border-bottom:2px solid var(--navy);text-align:center;}
+  .mast-logo{display:block;width:60px;height:60px;margin:0 auto 8px;}
+  .mast-title{margin:0;font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--navy);}
+  .mast-title .t2{color:inherit;}
+  :root[data-theme="dark"] .mast-title .t2{color:var(--accent);}
+  :root[data-theme="dark"] body{background:var(--arc) no-repeat,var(--app-bg) no-repeat,var(--bg);}
+  @media (max-width:700px){:root[data-theme="dark"]{--arc:radial-gradient(circle at 100% 0%,transparent 0 78px,#1C3F7A 79px 86px,transparent 87px 91px,#2BB39C 92px 104px,transparent 105px);}}
+  :root[data-theme="dark"] .masthead{border-bottom:4px solid var(--band);box-shadow:0 2px 0 var(--accent);}
+  :root[data-theme="dark"] .mast-title{font-family:'Barlow Condensed',var(--sans);font-size:50px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;}
+  @media (max-width:480px){:root[data-theme="dark"] .mast-title{font-size:36px;}}
+  .mast-org{margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-faint);}
+  .rep-tabs{display:inline-flex;gap:4px;margin:14px auto 0;padding:4px;border-radius:999px;background:var(--panel-2);border:1px solid var(--border);}
+  .rep-tabs a{padding:8px 22px;border-radius:999px;font:600 13.5px/1.2 'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text-dim);text-decoration:none;white-space:nowrap;}
+  .rep-tabs a:hover{color:var(--text);}
+  .rep-tabs a.on{background:var(--grad);color:var(--on-grad);box-shadow:0 6px 16px -6px rgba(14,163,113,.55);}
+  @media (max-width:480px){.rep-tabs{flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:20px;}.rep-tabs a{padding:8px 14px;font-size:13px;}}
+  .mast-rule{height:1px;background:var(--border);max-width:420px;margin:15px auto 13px;}
+  .masthead h2{margin:0 0 3px;font-size:20px;font-weight:700;letter-spacing:-.01em;}
+  .masthead .sub{color:var(--text-dim);font-size:13px;}
+
+  .topbar{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .btn{background:var(--panel-2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:7px;font:600 12.5px/1.3 var(--sans);cursor:pointer;}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .btn.primary{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+  .btn.primary:hover{background:var(--accent);color:#fff;}
+  .btn.danger:hover{border-color:var(--bad);color:var(--bad);}
+  .field{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-dim);font-weight:600;}
+  .field input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:6px 8px;}
+  .upload-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+  .upload-zone{flex:1;min-width:300px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px dashed var(--border);border-radius:var(--radius);padding:12px 14px;cursor:pointer;box-shadow:var(--shadow);}
+  .upload-zone:hover{border-color:var(--accent);background:var(--panel-2);}
+  .upload-zone.dragover{border-color:var(--accent);background:var(--accent-dim);}
+  .upload-zone .u-title{font-size:13px;font-weight:600;}
+  .upload-zone .u-sub{font-size:11px;color:var(--text-faint);}
+  .upload-zone input[type=file]{display:none;}
+  .u-badge{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text-faint);white-space:nowrap;}
+  .u-badge.on{color:var(--good);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:3px 6px 3px 11px;font-size:11.5px;color:var(--text-dim);}
+  .chip.off{opacity:.6;text-decoration:line-through;}
+  .chip button{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;text-align:center;line-height:18px;color:var(--text-faint);}
+  .chip button:hover{background:var(--bad-dim);color:var(--bad);}
+  .notice{background:var(--warn-dim);color:var(--warn);border-radius:var(--radius);padding:9px 13px;margin:0 0 12px;font-size:12.5px;}
+
+  .section-title{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--label);font-weight:700;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border-soft);}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px;}
+  .kpi{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow);}
+  .kpi .k-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--label);font-weight:700;}
+  .kpi .k-value{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:5px;color:var(--navy);}
+  .kpi .k-value.good{color:var(--good);} .kpi .k-value.warn{color:var(--warn);} .kpi .k-value.bad{color:var(--bad);} .kpi .k-value.acc{color:var(--accent);}
+  .kpi .k-note{font-size:11px;color:var(--note);margin-top:3px;}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;margin-bottom:14px;box-shadow:var(--shadow);}
+  .card h3{margin:0 0 3px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+  .card .card-sub{font-size:11.5px;color:var(--note);margin-bottom:12px;}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+  .grid-2>div{min-width:0;}
+  @media (max-width:980px){.grid-2{grid-template-columns:minmax(0,1fr);}}
+  .table-wrap{overflow-x:auto;}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.data th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--label);font-weight:700;padding:8px 9px;background:var(--panel-2);border-bottom:1px solid var(--border);white-space:nowrap;}
+  table.data td{padding:8px 9px;border-bottom:1px solid var(--border-soft);white-space:nowrap;}
+  table.data th.num{text-align:right;}
+  table.data td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;}
+  table.data tbody tr:hover td{background:var(--panel-2);}
+  table.data tfoot td{font-weight:700;border-top:1px solid var(--border);border-bottom:none;background:var(--panel-2);}
+  .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:10.5px;font-weight:700;letter-spacing:.03em;}
+  .tag.bad{background:var(--bad-dim);color:var(--bad);} .tag.warn{background:var(--warn-dim);color:var(--warn);} .tag.good{background:var(--good-dim);color:var(--good);}
+  .empty-state{text-align:center;padding:60px 20px;color:var(--text-dim);}
+  .empty-state h3{color:var(--text);font-size:16px;margin:0 0 6px;}
+  .empty-state p{margin:0 auto 6px;font-size:13px;color:var(--text-faint);max-width:560px;}
+  .fine{font-size:11.5px;color:var(--text-faint);margin:6px 0 0;}
+
+  /* calls by day: thin stacked columns, a 2px gap between the parts, a hairline baseline */
+  .legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--text-dim);font-size:11.5px;margin-bottom:6px;}
+  .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+  .days{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1px solid var(--axis);margin-top:8px;}
+  .days .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%;min-width:0;border-radius:6px 6px 0 0;}
+  .days .col:hover{background:var(--panel-2);}
+  .days .col i{display:block;width:60%;max-width:24px;margin:0 auto;border-radius:4px 4px 0 0;}
+  .days .col i+i{border-radius:0;}
+  .dlab{display:flex;gap:4px;color:var(--text-faint);font-size:10.5px;margin-top:4px;}
+  .dlab span{flex:1;text-align:center;min-width:0;overflow:hidden;white-space:nowrap;}
+  .split{display:flex;height:22px;gap:2px;margin:6px 0 8px;}
+  .split i{display:block;height:100%;border-radius:4px;min-width:3px;}
+
+  .s3-theme{position:absolute;top:12px;right:14px;z-index:9000;display:inline-flex;gap:2px;padding:3px;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);}
+  .s3-theme button{all:unset;cursor:pointer;padding:5px 10px;border-radius:6px;font:600 11.5px/1.2 var(--sans);color:var(--text-dim);}
+  .s3-theme button:hover{color:var(--text);}
+  .s3-theme button[aria-pressed="true"]{background:var(--accent-dim);color:var(--accent);}
+  .s3-theme button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  @media (max-width:700px){.main{padding:18px 14px 48px;} .mast-title{font-size:27px;} .s3-theme{position:static;display:flex;width:max-content;margin:10px auto 0;}}
+  @media print{
+    .rep-tabs,.topbar,.upload-row,.chips,.s3-theme,#notice{display:none !important;}
+    body{background:#fff;} .main{padding:0;max-width:none;}
+    .kpi,.card{box-shadow:none;break-inside:avoid;} *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .section-title{break-after:avoid;page-break-after:avoid;}
+    .table-wrap{overflow:visible;} table.data{font-size:11px;} table.data th{white-space:normal;} table.data th,table.data td{padding:6px 7px;}
+  }
+</style>
+</head>
+<body>
+<div class="s3-theme" id="s3Theme" role="group" aria-label="Theme">
+  <button type="button" data-theme-opt="light" title="Light theme">Light</button><button type="button" data-theme-opt="dark" title="Dark theme">Dark</button><button type="button" data-theme-opt="system" title="Match my computer's setting">Auto</button>
+</div>
+<div class="app"><div class="main">
+  <div class="masthead">
+    <svg class="mast-logo" viewBox="0 0 64 64" role="img" aria-label="Sasha&rsquo;s Third Eye logo"><defs><linearGradient id="s3arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27DA97"/><stop offset="1" stop-color="#20C6CF"/></linearGradient></defs><circle cx="32" cy="32" r="25" fill="none" stroke="var(--ring-track)" stroke-width="6"/><circle cx="32" cy="32" r="25" fill="none" stroke="url(#s3arc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="125.7 157.1" transform="rotate(-90 32 32)"/><text x="32" y="40" font-family="Arial,Helvetica,sans-serif" font-weight="700" text-anchor="middle" font-size="22" fill="var(--navy)" letter-spacing="-.5">S3</text></svg>
+    <h1 class="mast-title">Sasha&rsquo;s <span class="t2">Third Eye</span></h1>
+    <div class="mast-org">Purview Healthcare</div>
+    <nav class="rep-tabs" aria-label="Reporting area"><a href="index.html" title="AR, payment posting and submission reports for internal use">Internal Reporting</a><a href="client.html" title="AR inventory, production, payments, rejections and EV reports for clients">Client Reporting</a><a href="pcc.html" class="on" aria-current="page" title="Call, callback, appointment and audit totals from the PCC call report">PCC Calls</a></nav>
+    <div class="mast-rule"></div>
+    <h2 id="pageTitle">PCC Calls</h2>
+    <div class="sub" id="pageSub">Totals from the PCC call report: calls, callbacks, appointments and audits</div>
+  </div>
+
+  <div class="upload-row">
+    <label class="upload-zone" id="pccZone">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+      <span><span class="u-title">PCC totals files</span><br/><span class="u-sub">In the PCC call report, click &ldquo;Save totals for Third Eye&rdquo;, then choose the .json files here (one or many)</span></span>
+      <span class="u-badge" id="pccBadge">none</span>
+      <input type="file" id="pccInput" accept=".json,application/json" multiple />
+    </label>
+  </div>
+  <div class="topbar">
+    <label class="field">From <input type="date" id="fFrom" /></label>
+    <label class="field">To <input type="date" id="fTo" /></label>
+    <button class="btn" id="allBtn" type="button">All dates</button>
+    <button class="btn primary" id="pdfBtn" type="button">Print / Save as PDF</button>
+    <button class="btn danger" id="clearBtn" type="button" title="Forget every PCC totals file this browser has kept">Clear PCC data</button>
+  </div>
+  <div id="notice"></div>
+  <div class="chips" id="chips"></div>
+  <div id="content"></div>
+</div></div>
+
+<script>
+/* PCC Calls page of Sasha's Third Eye.
+ * Reads the "PCC totals" files saved by the PCC call report (kind: pcc-call-totals). They hold numbers only:
+ * no patient names, phone numbers, summaries or transcripts. Loaded files are kept in this browser
+ * (localStorage) so days add up over time; "Clear PCC data" forgets them. Nothing is sent anywhere. */
+(function(){
+'use strict';
+const KEY='pcc-totals-v1', MAXF=400;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{ v=Number(v); return isFinite(v)?v:0; };
+const fmtInt=n=>Math.round(num(n)).toLocaleString('en-US');
+const pct=(a,b)=>num(b)?(Math.round(num(a)/num(b)*1000)/10)+'%':'–';
+const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
+const usDay=s=>{ const p=String(s).split('-'); return p.length===3?p[1]+'/'+p[2]+'/'+p[0]:String(s); };
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dayLabel=s=>{ const p=String(s).split('-'); const d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d)?String(s):WD[d.getDay()]+' '+p[1]+'/'+p[2]; };
+const dur=sec=>{ if(sec==null||!isFinite(sec)) return '–'; sec=Math.round(sec); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0'); };
+const mins=m=>{ if(m==null||!isFinite(m)) return '–'; m=Math.round(m); return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'; };
+const periodText=T=>usDay(T.from)+(T.to!==T.from?' to '+usDay(T.to):'');
+
+let FILES=[];            // [{id, T}], T as saved by the PCC call report
+let RANGE={from:'',to:''};
+function load(){ try{ const l=JSON.parse(localStorage.getItem(KEY)||'[]'); FILES=Array.isArray(l)?l.filter(f=>f&&valid(f.T)):[]; }catch(e){ FILES=[]; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(FILES.slice(-MAXF))); return true; }catch(e){ return false; } }
+function valid(T){ return !!(T&&T.kind==='pcc-call-totals'&&isDay(T.from)&&isDay(T.to)&&T.to>=T.from&&T.calls&&typeof T.calls==='object'); }
+// Two files for the same dates: the one made later replaces the earlier. Files whose dates overlap are not added
+// together: the later-made one counts, the other is shown struck through.
+function counted(){
+  const inRange=FILES.filter(f=>(!RANGE.from||f.T.to>=RANGE.from)&&(!RANGE.to||f.T.from<=RANGE.to));
+  const byNew=inRange.slice().sort((a,b)=>String(b.T.made||'').localeCompare(String(a.T.made||'')));
+  const keep=[];
+  byNew.forEach(f=>{ if(!keep.some(k=>k.T.from<=f.T.to&&k.T.to>=f.T.from)) keep.push(f); });
+  return {inRange, keep:keep.sort((a,b)=>a.T.from.localeCompare(b.T.from))};
+}
+
+/* ---------- adding files up ---------- */
+function addInto(o,src,keys){ keys.forEach(k=>{ o[k]=num(o[k])+num(src&&src[k]); }); return o; }
+function mergeRows(lists,key,keys){
+  const m=new Map();
+  lists.forEach(l=>(Array.isArray(l)?l:[]).forEach(r=>{ const k=String(r[key]==null?'':r[key]); if(!m.has(k)){ const o={}; o[key]=k; m.set(k,o); } addInto(m.get(k),r,keys); }));
+  return [...m.values()];
+}
+function total(list){
+  const Ts=list.map(f=>f.T), latest=Ts.slice().sort((a,b)=>String(a.made||'').localeCompare(String(b.made||''))).pop()||null;
+  const S={n:Ts.length, from:Ts.length?Ts[0].from:'', to:Ts.length?Ts.map(t=>t.to).sort().pop():'', sample:Ts.some(t=>t.sample), latest};
+  const CK=['total','inbound','answered','missed','outbound','connected','voicemail','inboundInShift','missedInShift','voicemailsLeft','voicemailsHeard'];
+  S.calls=Ts.reduce((o,t)=>addInto(o,t.calls,CK),{});
+  // handle time: an average of the periods, weighted by the calls each one had
+  const w=(f,by)=>{ let a=0,b=0; Ts.forEach(t=>{ const v=t.calls&&t.calls[f], n=by(t.calls||{}); if(v!=null&&n){ a+=num(v)*n; b+=n; } }); return b?a/b:null; };
+  S.handleAll=w('handleAll',c=>num(c.answered)+num(c.connected)); S.handleIn=w('handleIn',c=>num(c.answered)); S.handleOut=w('handleOut',c=>num(c.connected));
+  const BK=['spoke','rangBack','voicemailOrNoAnswer','never','notKnown','outsideShift','attempts'];
+  S.cb=Ts.reduce((o,t)=>addInto(o,t.callbacks,BK),{});
+  S.cbMedian=Ts.length===1&&Ts[0].callbacks?Ts[0].callbacks.medianMinutes:null;
+  S.waiting=latest&&latest.callbacks?latest.callbacks.callersWaiting:null;
+  S.byLocation=mergeRows(Ts.map(t=>t.byLocation),'loc',['inbound','answered','missed','outbound','connected','never']).sort((a,b)=>b.inbound-a.inbound);
+  S.byDay=mergeRows(Ts.map(t=>t.byDay),'day',['inbound','answered','missed','outbound','connected','never']).filter(d=>isDay(d.day)).sort((a,b)=>a.day.localeCompare(b.day));
+  S.byHour=mergeRows(Ts.map(t=>t.byHour),'hour',['answered','missed','outbound']).sort((a,b)=>num(a.hour)-num(b.hour));
+  S.people=mergeRows(Ts.map(t=>t.people),'name',['answered','outbound','connected','voicemail','talkSeconds','callbacks']).sort((a,b)=>(b.answered+b.outbound)-(a.answered+a.outbound));
+  S.reasons=mergeRows(Ts.map(t=>t.reasons),'reason',['inbound','answered','missed','outbound']).sort((a,b)=>b.inbound-a.inbound||b.outbound-a.outbound);
+  const A=Ts.map(t=>t.appointments).filter(Boolean);
+  S.appt=A.length?{days:A.reduce((o,a)=>addInto(o,a.onReportDays,['total','seen','checkedIn','canceled','noShow','notUpdated','toCome']),{}),
+    byDoctor:mergeRows(A.map(a=>a.byDoctor),'doctor',['total','seen','canceled','noShow']).sort((a,b)=>b.seen-a.seen||b.total-a.total),
+    req:A.some(a=>a.requests)?A.reduce((o,a)=>addInto(o,a.requests,['made','approved','rejected']),{}):null,
+    now:latest&&latest.appointments?latest.appointments:null}:null;
+  const U=Ts.map(t=>t.audits).filter(Boolean);
+  S.audit=U.length?{t:U.reduce((o,u)=>addInto(o,u,['calls','tasks','correct','mistakes','check','notChecked','noChange']),{}),
+    kinds:mergeRows(U.map(u=>u.kinds),'kind',['n','correct','mistakes','check']),
+    findings:mergeRows(U.map(u=>u.findings),'finding',['count']).sort((a,b)=>b.count-a.count),
+    ev:U.some(u=>u.evNotes)?U.reduce((o,u)=>addInto(o,u.evNotes,['patients','missing','medical','vision','notRead']),{}):null,
+    people:mergeRows(U.map(u=>u.people),'name',['calls','correct','mistakes','check','evMissing']).sort((a,b)=>b.mistakes-a.mistakes||b.check-a.check||b.calls-a.calls)}:null;
+  return S;
+}
+
+/* ---------- builders ---------- */
+const kpi=(label,value,cls,note)=>`<div class="kpi"><div class="k-label">${esc(label)}</div><div class="k-value ${cls||''}">${value}</div>${note?`<div class="k-note">${note}</div>`:''}</div>`;
+function table(head,rows,foot){      // head: [[label,isNumber]], rows: arrays of ready cells
+  return `<div class="table-wrap"><table class="data"><thead><tr>${head.map(h=>`<th${h[1]?' class="num"':''}>${esc(h[0])}</th>`).join('')}</tr></thead><tbody>${
+    rows.length?rows.map(r=>`<tr>${r.map((c,i)=>`<td${head[i][1]?' class="num"':''}>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${head.length}">No data in this selection.</td></tr>`}</tbody>${
+    foot?`<tfoot><tr>${foot.map((c,i)=>`<td${head[i][1]?' class="num"':''}>${c}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
+}
+const card=(title,sub,body)=>`<div class="card"><h3>${esc(title)}</h3>${sub?`<div class="card-sub">${esc(sub)}</div>`:''}${body}</div>`;
+function dayChart(days){
+  if(days.length<2) return '';
+  const max=Math.max(1,...days.map(d=>d.answered+d.missed));
+  const cols=days.map(d=>{ const t=d.answered+d.missed, tip=`${dayLabel(d.day)}: ${fmtInt(d.answered)} answered, ${fmtInt(d.missed)} missed (${pct(d.missed,t)} missed)`;
+    return `<div class="col" title="${esc(tip)}">${d.missed?`<i style="height:${d.missed/max*100}%;background:var(--s2)"></i>`:''}${d.answered?`<i style="height:${d.answered/max*100}%;background:var(--s1)"></i>`:''}</div>`; }).join('');
+  const every=Math.ceil(days.length/16);
+  return card('Inbound calls by day','Answered and missed. Tallest day: '+fmtInt(max)+' calls. The table next to it has every number.',
+    `<div class="legend"><span><b style="background:var(--s1)"></b>Answered</span><span><b style="background:var(--s2)"></b>Missed</span></div><div class="days" role="img" aria-label="Inbound calls by day, answered and missed">${cols}</div><div class="dlab">${days.map((d,i)=>`<span>${i%every?'':esc(dayLabel(d.day).slice(4))}</span>`).join('')}</div>`);
+}
+function splitBar(parts){     // [[label,value,color]]
+  const sum=parts.reduce((s,p)=>s+p[1],0); if(!sum) return '';
+  return `<div class="split" role="img" aria-label="${esc(parts.map(p=>p[0]+' '+p[1]).join(', '))}">${parts.filter(p=>p[1]).map(p=>`<i style="flex:${p[1]};background:${p[2]}" title="${esc(p[0]+': '+fmtInt(p[1])+' ('+pct(p[1],sum)+')')}"></i>`).join('')}</div>
+    <div class="legend">${parts.map(p=>`<span><b style="background:${p[2]}"></b>${esc(p[0])} <strong>${fmtInt(p[1])}</strong> (${pct(p[1],sum)})</span>`).join('')}</div>`;
+}
+
+function render(){
+  const {inRange,keep}=counted(), c=$('content');
+  $('pccBadge').textContent=FILES.length?FILES.length+' file'+(FILES.length===1?'':'s')+' kept':'none'; $('pccBadge').classList.toggle('on',!!FILES.length);
+  $('chips').innerHTML=inRange.slice().sort((a,b)=>a.T.from.localeCompare(b.T.from)||String(a.T.made).localeCompare(String(b.T.made))).map(f=>{ const on=keep.includes(f);
+    return `<span class="chip${on?'':' off'}" title="${on?'Counted':'Not counted: its dates overlap a file made later'} · report made ${esc(String(f.T.made||'').slice(0,16).replace('T',' '))}">${esc(periodText(f.T))}<button type="button" data-del="${esc(f.id)}" aria-label="Remove ${esc(periodText(f.T))}">×</button></span>`; }).join('');
+  const dropped=inRange.length-keep.length;
+  $('notice').innerHTML=dropped?`<div class="notice">${dropped} file${dropped===1?' is':'s are'} not counted because ${dropped===1?'its':'their'} dates overlap a file made later. Remove the ones you do not want with the × next to them.</div>`:'';
+  if(!FILES.length){
+    c.innerHTML=`<div class="empty-state"><h3>No PCC totals loaded yet</h3>
+      <p>Open a PCC call report, click <b>Save totals for Third Eye</b> at the top, and choose the saved file in the box above. Add one file per day or per week and they add up here.</p>
+      <p>The file holds numbers only: no patient names, phone numbers or call text.</p></div>`;
+    return;
+  }
+  if(!keep.length){ c.innerHTML=`<div class="empty-state"><h3>No file in these dates</h3><p>Change the From and To dates, or click All dates.</p></div>`; return; }
+  const S=total(keep), C=S.calls, B=S.cb, missedAll=num(C.missed);
+  $('pageSub').textContent=`${usDay(S.from)}${S.to!==S.from?' to '+usDay(S.to):''} · ${S.n===1?'1 report':S.n+' reports added together'}${S.latest&&S.latest.practice?' · '+S.latest.practice:''}`;
+  let h='';
+  if(S.sample) h+=`<div class="notice">Sample data: at least one of these files came from a made-up sample report.</div>`;
+  h+=`<div class="section-title">Calls</div><div class="kpi-grid">
+    ${kpi('Total calls',fmtInt(C.total),'',`${fmtInt(C.inbound)} inbound + ${fmtInt(C.outbound)} outbound`)}
+    ${kpi('Inbound answered',fmtInt(C.answered),'good',pct(C.answered,C.inbound)+' of inbound')}
+    ${kpi('Inbound missed',fmtInt(C.missed),missedAll?'bad':'good',pct(C.missed,C.inbound)+' of inbound')}
+    ${kpi('Missed in shift hours',pct(C.missedInShift,C.inboundInShift),'',`${fmtInt(C.missedInShift)} of ${fmtInt(C.inboundInShift)} calls`)}
+    ${kpi('Outbound made',fmtInt(C.outbound),'',`${fmtInt(C.connected)} reached a person · ${fmtInt(C.voicemail)} voicemail`)}
+    ${kpi('Average handle time',dur(S.handleAll),'',`Inbound ${dur(S.handleIn)} · outbound ${dur(S.handleOut)}`)}
+    ${kpi('Never called back',fmtInt(B.never),num(B.never)?'bad':'good','Missed in shift hours, no callback')}
+  </div>`;
+  const dayTable=table([['Day'],['Inbound',1],['Answered',1],['Missed',1],['Missed %',1],['Outbound',1],['Never called back',1]],
+    S.byDay.map(d=>[esc(dayLabel(d.day)+'/'+d.day.slice(0,4)),fmtInt(d.inbound),fmtInt(d.answered),fmtInt(d.missed),pct(d.missed,d.inbound),fmtInt(d.outbound),fmtInt(d.never)]),
+    ['All',fmtInt(C.inbound),fmtInt(C.answered),fmtInt(C.missed),pct(C.missed,C.inbound),fmtInt(C.outbound),fmtInt(B.never)]);
+  const chart=dayChart(S.byDay);
+  h+=chart?`<div class="grid-2"><div>${chart}</div><div>${card('By day','',dayTable)}</div></div>`:card('By day','',dayTable);
+  h+=`<div class="grid-2"><div>${card('By location','',table([['Location'],['Inbound',1],['Answered',1],['Missed',1],['Missed %',1],['Outbound',1],['Never called back',1]],
+      S.byLocation.map(l=>[esc(l.loc),fmtInt(l.inbound),fmtInt(l.answered),fmtInt(l.missed),pct(l.missed,l.inbound),fmtInt(l.outbound),fmtInt(l.never)])))}</div>
+    <div>${card('Why people called','One reason per call, found by fixed rules',table([['Reason'],['Inbound',1],['Share',1],['Answered',1],['Missed',1],['Outbound',1]],
+      S.reasons.map(r=>[esc(r.reason),fmtInt(r.inbound),pct(r.inbound,C.inbound),fmtInt(r.answered),fmtInt(r.missed),fmtInt(r.outbound)])))}</div></div>`;
+
+  h+=`<div class="section-title">Callbacks</div>`;
+  h+=card('What happened after each missed call',`${fmtInt(missedAll)} missed calls. Only calls missed during shift hours count as never called back.`,
+    splitBar([['Called back, spoke to them',num(B.spoke),'var(--s1)'],['Caller rang back, answered',num(B.rangBack),'var(--s3)'],['Called back, voicemail or no answer',num(B.voicemailOrNoAnswer),'var(--s2)']])+
+    `<div class="kpi-grid" style="margin:14px 0 0">${kpi('Called back by the team',fmtInt(num(B.spoke)+num(B.voicemailOrNoAnswer)),'',`${fmtInt(B.spoke)} spoke to them`)}
+      ${kpi('Caller rang back',fmtInt(B.rangBack),'','Answered, no callback needed')}
+      ${kpi('Never called back',fmtInt(B.never),num(B.never)?'bad':'good',pct(B.never,missedAll)+' of missed calls')}
+      ${kpi('Outside shift hours',fmtInt(B.outsideShift),'','No callback, listed but not counted')}
+      ${S.cbMedian!=null?kpi('First callback after',mins(S.cbMedian),'','Median, this report'):''}
+      ${S.waiting!=null?kpi('Callers still waiting',fmtInt(S.waiting),num(S.waiting)?'warn':'good','In the latest report'):''}</div>`);
+
+  h+=`<div class="section-title">People</div>`;
+  h+=card('Who took the calls','The name is the one said on the call. "No name" means nobody said a name.',
+    table([['Name'],['Inbound answered',1],['Outbound made',1],['Total',1],['Reached a person',1],['Voicemail',1],['Missed callers called back',1],['Talk time',1]],
+      S.people.map(p=>[esc(p.name),fmtInt(p.answered),fmtInt(p.outbound),fmtInt(p.answered+p.outbound),fmtInt(p.connected),fmtInt(p.voicemail),fmtInt(p.callbacks),dur(p.talkSeconds)])));
+
+  if(S.audit){
+    const U=S.audit, t=U.t, E=U.ev;
+    h+=`<div class="section-title">Audits</div><div class="kpi-grid">
+      ${kpi('Calls with an appointment task',fmtInt(t.calls),'','Booked, moved, canceled or confirmed')}
+      ${kpi('Correct on the schedule',fmtInt(t.correct),'good',pct(t.correct,t.calls)+' of these calls')}
+      ${kpi('Mistakes found',fmtInt(t.mistakes),num(t.mistakes)?'bad':'good','The schedule does not match the call')}
+      ${kpi('Check by hand',fmtInt(t.check),num(t.check)?'warn':'good','The tool could not settle these')}
+      ${E?kpi('EV notes missing',fmtInt(E.missing),num(E.missing)?'bad':'good',`Of ${fmtInt(E.patients)} patients scheduled on a call`):''}
+    </div>`;
+    h+=`<div class="grid-2"><div>${card('What was done on the calls','',table([['Done on the call'],['How many',1],['Correct',1],['Mistake',1],['Check by hand',1]],
+        U.kinds.map(k=>[esc(k.kind==='Rescheduled'?'Rescheduled (moved)':k.kind),fmtInt(k.n),fmtInt(k.correct),fmtInt(k.mistakes),fmtInt(k.check)]),
+        ['All',fmtInt(t.tasks),fmtInt(U.kinds.reduce((s,k)=>s+k.correct,0)),fmtInt(U.kinds.reduce((s,k)=>s+k.mistakes,0)),fmtInt(U.kinds.reduce((s,k)=>s+k.check,0))]))}</div>
+      <div>${card('What was found','',table([['Finding'],['How many',1]],U.findings.map(f=>[esc(f.finding),fmtInt(f.count)])
+        .concat(E&&num(E.medical)?[['EV Medical note missing in the profile',fmtInt(E.medical)]]:[]).concat(E&&num(E.vision)?[['EV Vision note missing in the profile',fmtInt(E.vision)]]:[])))}</div></div>`;
+    h+=card('Audits by person','Calls where an appointment was booked, moved, canceled or confirmed',
+      table([['Taken by'],['Calls with a task',1],['Correct',1],['Mistake',1],['Check by hand',1]].concat(E?[['EV note missing',1]]:[]),
+        U.people.map(p=>[esc(p.name),fmtInt(p.calls),fmtInt(p.correct),p.mistakes?`<span class="tag bad">${fmtInt(p.mistakes)}</span>`:'0',fmtInt(p.check)].concat(E?[p.evMissing?`<span class="tag bad">${fmtInt(p.evMissing)}</span>`:'0']:[]))));
+  }
+  if(S.appt){
+    const A=S.appt, D=A.days, N=A.now, R=A.req;
+    h+=`<div class="section-title">Appointments</div><div class="kpi-grid">
+      ${kpi('On the schedule',fmtInt(D.total),'','On the dates of the reports')}
+      ${kpi('Seen (complete)',fmtInt(D.seen),'good',pct(D.seen,D.total)+' of them')}
+      ${kpi('Canceled',fmtInt(D.canceled),'',pct(D.canceled,D.total)+' of them')}
+      ${kpi('No show',fmtInt(D.noShow),num(D.noShow)?'warn':'',pct(D.noShow,D.total)+' of them')}
+      ${N?kpi('Unconfirmed, next day',fmtInt(N.unconfirmed),num(N.unconfirmed)?'warn':'good',`Of ${fmtInt(N.unconfirmedOf)}${N.unconfirmedDay?' on '+esc(usDay(N.unconfirmedDay)):''} · latest report`):''}
+      ${N?kpi('EV not completed',fmtInt(N.evNotCompleted),num(N.evNotCompleted)?'warn':'good','Next 7 days · latest report'):''}
+      ${R?kpi('Online requests made',fmtInt(R.made),'',`${fmtInt(R.approved)} approved · ${fmtInt(R.rejected)} rejected`):''}
+    </div>`;
+    if(A.byDoctor.length) h+=card('Seen by each doctor','Appointments on the dates of the reports',
+      table([['Doctor'],['On the schedule',1],['Seen',1],['Canceled',1],['No show',1],['No show %',1]],A.byDoctor.map(d=>[esc(d.doctor),fmtInt(d.total),fmtInt(d.seen),fmtInt(d.canceled),fmtInt(d.noShow),pct(d.noShow,d.total)])));
+  }
+  h+=`<p class="fine">Numbers only: these files hold no patient names, phone numbers or call text. They are kept in this browser until you click Clear PCC data. Counts come from the PCC call report, which works by fixed rules.${S.n>1?' Each file shows its dates as they stood when that report was made. A patient scheduled on calls on two different days is counted on both days.':''}</p>`;
+  c.innerHTML=h;
+}
+
+/* ---------- loading files ---------- */
+function readFiles(list){
+  const files=[...list]; if(!files.length) return;
+  let ok=0,bad=[];
+  Promise.all(files.map(f=>f.text().then(txt=>{ let T=null; try{ T=JSON.parse(txt); }catch(e){} if(valid(T)){ const id=T.from+'|'+T.to; FILES=FILES.filter(x=>x.id!==id||String(x.T.made||'')>String(T.made||'')); if(!FILES.some(x=>x.id===id)) FILES.push({id,T}); ok++; } else bad.push(f.name); }).catch(()=>bad.push(f.name))))
+    .then(()=>{ const kept=save(); render();
+      const msg=[]; if(bad.length) msg.push(`${bad.length} file${bad.length===1?' was':'s were'} not a PCC totals file and ${bad.length===1?'was':'were'} left out: ${bad.slice(0,3).join(', ')}${bad.length>3?'…':''}.`);
+      if(ok&&!kept) msg.push('This browser would not keep the files, so they stay only until the page is closed.');
+      if(msg.length) $('notice').innerHTML=`<div class="notice">${esc(msg.join(' '))}</div>`+$('notice').innerHTML; });
+}
+$('pccInput').addEventListener('change',e=>{ readFiles(e.target.files); e.target.value=''; });
+const zone=$('pccZone');
+['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{ e.preventDefault(); zone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{ e.preventDefault(); zone.classList.remove('dragover'); }));
+zone.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files) readFiles(e.dataTransfer.files); });
+$('chips').addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; FILES=FILES.filter(f=>f.id!==b.dataset.del); save(); render(); });
+$('fFrom').addEventListener('change',e=>{ RANGE.from=e.target.value; render(); });
+$('fTo').addEventListener('change',e=>{ RANGE.to=e.target.value; render(); });
+$('allBtn').addEventListener('click',()=>{ RANGE={from:'',to:''}; $('fFrom').value=''; $('fTo').value=''; render(); });
+$('pdfBtn').addEventListener('click',()=>window.print());
+$('clearBtn').addEventListener('click',()=>{ if(!FILES.length||window.confirm('Forget all '+FILES.length+' PCC totals files kept in this browser?')){ FILES=[]; try{ localStorage.removeItem(KEY); }catch(e){} render(); } });
+
+/* theme: the same saved choice as the other two pages */
+function theme(pref){
+  try{ if(pref) localStorage.setItem('s3-theme',pref); else pref=localStorage.getItem('s3-theme')||'system'; }catch(e){ pref=pref||'system'; }
+  const dark=pref==='dark'||(pref==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light'); document.documentElement.setAttribute('data-theme-pref',pref);
+  document.querySelectorAll('#s3Theme [data-theme-opt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeOpt===pref)));
+}
+$('s3Theme').addEventListener('click',e=>{ const b=e.target.closest('[data-theme-opt]'); if(b) theme(b.dataset.themeOpt); });
+theme();
+load(); render();
+window.__pccEye={total,counted,valid,files:()=>FILES};      // for tests
+})();
+</script>
+</body>
+</html>
