@@ -1,12 +1,13 @@
 # Sashas-third-eye
 
-Two reporting apps, published together on GitHub Pages:
+Two reporting apps and a PCC calls page, published together on GitHub Pages:
 
 - `index.html`: Internal reporting (Sasha's Third Eye: QA, production, insights and team reports).
   A Scope choice at the top picks AR, Payment Posting or Submission (`?scope=pp`, `?scope=sub`). Each scope runs every report (Production, Agent Quality, QA Performance, Insights, Team Status, Comparison) on its own uploads and keeps its own saved settings. Payment Posting reads the Payment Posting QA sheet the same way the Audit Dashboard does. Payment Posting and Submission also get a details tab built from their production sheets (`scopes.js`). Uploads stay for the visit in the browser's IndexedDB, so switching scope and back keeps them; a new visit, a new or duplicated tab, a reopened tab or a refresh starts empty. If the browser will not keep a sheet, the page says which boxes to upload again after a scope switch. An uploaded team roster with a Department column is narrowed to each scope's department (Posting, Submission, AR), plus anyone with work in that scope's sheets; people with no Department (blank, "-" or "N/A") stay in every scope.
 - `client.html`: Client reporting .
+- `pcc.html`: PCC Calls. Totals from the PCC call report (calls, callbacks, people, reasons, appointments, audits). In the report, "Save totals for Third Eye" saves a small `PCC totals <dates>.json` file; the page reads one or many of them, adds them up and keeps them in the browser's localStorage (`pcc-totals-v1`) until "Clear PCC data". The file holds numbers only: no patient names, phone numbers, summaries or transcripts (staff first names and doctor names are in it). Two files with overlapping dates are not added together: the one made later counts. Unlike the Excel boxes, this file is chosen from the computer, not from OneDrive, and the page does not load `onedrive.js` (no `?embed=1`).
 
-Internal Reporting and Client Reporting tabs sit under the heading on both pages. Client Reporting opens on one upload slot per report (AR inventory current and previous month, AR production, submission, payment posting, rejections, EV).
+Internal Reporting, Client Reporting and PCC Calls tabs sit under the heading on every page. Client Reporting opens on one upload slot per report (AR inventory current and previous month, AR production, submission, payment posting, rejections, EV).
 
 OneDrive: every Excel upload box on both pages opens a file browser on Purviewautomate@purview-healthcare.com's OneDrive only (no other account is accepted) and loads the picked file into that box. Uploads come from OneDrive only: clicking a box opens OneDrive, never the computer's file window, and files dragged in from the computer are turned away (as in Brahmastra). On Internal Reporting, the **Quality insights** (QA, sampling, attainment, RCA, targets) save by themselves, one file per client and month, to Brahmastra Reports / <team lead> / <client> / Quality insights, written with xlsx-js-style (`vendor/`); that month's targets and RCA load back (`onedrive.js`). See ONEDRIVE-SETUP.md.
 
