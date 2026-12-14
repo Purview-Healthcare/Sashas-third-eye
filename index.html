@@ -103,6 +103,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .topbar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;}
 
   .upload-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+  .up-bar{display:none;}
   .upload-zone{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px dashed var(--border);
     border-radius:var(--radius);padding:10px 14px;cursor:pointer;transition:border-color .15s,background .15s;flex:1;min-width:230px;}
   .upload-zone:hover{border-color:var(--accent);background:var(--panel-2);}
@@ -974,6 +975,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <div id="printPickHost"></div>
     <div id="sharedBar"></div>
     <div id="keepNote"></div>
+    <div class="up-bar" id="upBar"><button type="button" class="btn" id="upBtn" aria-expanded="false" aria-controls="uploadRow">&#11014; Upload files &#9662;</button><span class="up-chips" id="upChips"></span></div>
     <div class="upload-row" id="uploadRow">
       <label class="upload-zone" id="qaZone">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
@@ -1012,30 +1014,30 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <div id="loadNote" style="font-size:11.5px;color:#5A7089;margin:-6px 0 14px;"></div>
 
     <div class="period-bar" id="periodBar" style="display:none;">
-      <span class="plabel">Audit Date</span>
-      <input type="date" id="dateFrom" title="Filters the QA sheet on its Audit Date column" />
-      <span class="plabel">to</span>
-      <input type="date" id="dateTo" title="Filters the QA sheet on its Audit Date column" />
-      <span class="plabel" id="prodDateLbl">Production Date</span>
-      <input type="date" id="prodFrom" title="Filters the production sheet on its Worked Date column" />
-      <span class="plabel" id="prodToLbl">to</span>
-      <input type="date" id="prodTo" title="Filters the production sheet on its Worked Date column" />
-      <label class="range-hint" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+      <span class="plabel te-dup">Audit Date</span>
+      <input type="date" id="dateFrom" class="te-dup" title="Filters the QA sheet on its Audit Date column" />
+      <span class="plabel te-dup">to</span>
+      <input type="date" id="dateTo" class="te-dup" title="Filters the QA sheet on its Audit Date column" />
+      <span class="plabel te-dup" id="prodDateLbl">Production Date</span>
+      <input type="date" id="prodFrom" class="te-dup" title="Filters the production sheet on its Worked Date column" />
+      <span class="plabel te-dup" id="prodToLbl">to</span>
+      <input type="date" id="prodTo" class="te-dup" title="Filters the production sheet on its Worked Date column" />
+      <label class="range-hint te-dup" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
         <input type="checkbox" id="dateLink" checked style="margin:0;" /> Keep the two the same
       </label>
-      <button class="btn small" id="rangeAll">Full range</button>
-      <span class="plabel">Project</span>
-      <select id="clientSelect"><option value="__all__">All projects</option></select>
+      <button class="btn small te-dup" id="rangeAll">Full range</button>
+      <span class="plabel te-dup">Project</span>
+      <select id="clientSelect" class="te-dup"><option value="__all__">All projects</option></select>
       <span class="plabel">Practice</span>
       <select id="practiceSelect"><option value="__all__">All practices</option></select>
       <span class="plabel">Team Lead</span>
       <select id="tlSelect"><option value="__all__">All team leads</option></select>
       <span class="plabel">Associate</span>
       <select id="assocSelect"><option value="__all__">All associates</option></select>
-      <span class="plabel">Saved view</span>
-      <select id="presetSelect"><option value="">None</option></select>
-      <button class="btn small" id="presetSave" title="Save the current filters as a named view">Save view</button>
-      <button class="btn small" id="presetDel" title="Delete the selected view">Delete</button>
+      <span class="plabel te-dup">Saved view</span>
+      <select id="presetSelect" class="te-dup"><option value="">None</option></select>
+      <button class="btn small te-dup" id="presetSave" title="Save the current filters as a named view">Save view</button>
+      <button class="btn small te-dup" id="presetDel" title="Delete the selected view">Delete</button>
     </div>
 
     <div id="content"></div>
@@ -3582,7 +3584,7 @@ function buildFilters(){
   df.value = DATE_FROM; dt.value = DATE_TO;
   document.getElementById('periodBar').style.display = (QA.length || PROD.length) ? 'flex' : 'none';
 }
-function afterData(){ buildFilters(); showAUsableReport(); render(); updateBadges(); }
+function afterData(){ buildFilters(); showAUsableReport(); render(); updateBadges(); if(typeof applyBrPeriod==='function') applyBrPeriod(); }
 // After an upload the app stayed on whichever report was open. Upload a
 // production sheet while Agent Quality is showing and the screen still read
 // "No QA data loaded yet", so a successful upload looked like nothing had
@@ -15139,5 +15141,39 @@ function dashboardHTML(){
 })();
 </script>
 <script src="scopes.js"></script>
+<script>
+/* Inside Brahmastra (?embed=1, the owner 14 Dec 2026): the five upload boxes sit behind one "Upload files" button (a popup),
+   with chips that always say what is loaded; the filters Brahmastra's own bar already has (the dates, Project, Saved view)
+   are hidden, and Brahmastra's Dates filter both the audits and the production ('brahmastra:period'). Third Eye opened
+   on its own is unchanged. */
+(function(){
+  var root=document.documentElement; if(!root.classList.contains('te-embed')) return;
+  var bar=document.getElementById('upBar'), btn=document.getElementById('upBtn'), row=document.getElementById('uploadRow'), chips=document.getElementById('upChips'), pb=document.getElementById('periodBar');
+  if(!bar||!btn||!row) return;
+  var x=document.createElement('button'); x.type='button'; x.className='up-x'; x.setAttribute('aria-label','Close the uploads'); x.textContent='\u2715'; row.insertBefore(x,row.firstChild);
+  var h=document.createElement('div'); h.className='up-head'; h.textContent='Upload files (from OneDrive)'; row.insertBefore(h,row.firstChild);
+  bar.appendChild(row); if(pb) bar.appendChild(pb);
+  var open=function(on){ root.classList.toggle('up-open',on); btn.setAttribute('aria-expanded',on?'true':'false'); };
+  btn.addEventListener('click',function(e){ e.stopPropagation(); open(!root.classList.contains('up-open')); });
+  x.addEventListener('click',function(){ open(false); btn.focus(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && root.classList.contains('up-open')) open(false); });
+  document.addEventListener('click',function(e){ if(root.classList.contains('up-open') && !row.contains(e.target) && !btn.contains(e.target) && !(e.target.closest && e.target.closest('.od-pick,.od-modal,[role=dialog]'))) open(false); });
+  var B=[['qaBadge','QA Sheet'],['prodBadge','Production'],['rosterCount','Roster'],['baseQaCount','Previous QA'],['baseProdCount','Previous production']];
+  var paint=function(){ chips.innerHTML=''; B.forEach(function(b,i){ var el=document.getElementById(b[0]); var v=el?el.textContent.trim():''; var none=!v||/^none$/i.test(v);
+    if(i>=3 && none) return; var c=document.createElement('span'); c.className='up-chip'+(none?'':' ok'); c.textContent=b[1]+': '+(v||'none'); chips.appendChild(c); }); };
+  B.forEach(function(b){ var el=document.getElementById(b[0]); if(el) new MutationObserver(paint).observe(el,{childList:true,characterData:true,subtree:true}); });
+  paint();
+  // Brahmastra's Dates: both the audits and the production follow them (kept after every upload)
+  var P=null;
+  window.applyBrPeriod=function(){ if(!P) return false;
+    DATE_LINK=true; var cb=document.getElementById('dateLink'); if(cb) cb.checked=true;
+    DATE_FROM=P.from; DATE_TO=P.to; PROD_FROM=P.from; PROD_TO=P.to;
+    var df=document.getElementById('dateFrom'), dt=document.getElementById('dateTo'); if(df) df.value=P.from; if(dt) dt.value=P.to;
+    if(typeof syncDateInputs==='function') syncDateInputs(); buildFilters(); render(); return true; };
+  window.addEventListener('message',function(e){ if(e.source!==window.parent) return; var d=e.data||{};
+    if(d.type!=='brahmastra:period') return; var ok=function(v){ return typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v); };
+    if(!ok(d.from)||!ok(d.to)) return; P={from:d.from,to:d.to}; applyBrPeriod(); });
+})();
+</script>
 </body>
 </html>
