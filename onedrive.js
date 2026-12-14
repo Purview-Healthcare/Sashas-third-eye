@@ -64,7 +64,18 @@
     // once Brahmastra draws the report tabs itself (see below), the page's own tab rows go
     'html.te-lift #catSwitch,html.te-lift #tabs{display:none !important;}',
     // with the tabs drawn by Brahmastra, the page's Print / Data buttons sit at the right like Brahmastra's own actions
-    'html.te-lift .topbar,html.te-lift .topbar-actions{justify-content:flex-end !important;}'
+    'html.te-lift .topbar,html.te-lift .topbar-actions{justify-content:flex-end !important;}',
+    // the owner (14 Dec 2026): the uploads behind one button (a popup), the filters Brahmastra already has hidden
+    'html.te-embed .te-dup{display:none !important;}',
+    'html.te-embed .up-bar{display:flex !important;align-items:center;gap:8px;flex-wrap:wrap;position:relative;margin:0 0 14px;}',
+    'html.te-embed .up-chips{display:flex;gap:6px;flex-wrap:wrap;}html.te-embed .up-chip{font-size:12px;border-radius:12px;padding:4px 10px;background:' + T.soft + ';color:' + T.dim + ';}html.te-embed .up-chip.ok{background:' + T.accentDim + ';color:' + T.accent + ';}',
+    'html.te-embed #upBar .period-bar{margin:0 0 0 auto;padding:0;background:none;border:0;}',
+    'html.te-embed #uploadRow{display:none;}',
+    'html.te-embed.up-open #uploadRow{display:grid !important;grid-template-columns:1fr 1fr;gap:8px;position:absolute;top:calc(100% + 6px);left:0;z-index:60;width:min(780px,calc(100vw - 24px));background:' + T.panel + ';border:1px solid ' + T.border + ';border-radius:12px;box-shadow:0 14px 36px rgba(10,18,32,.22);padding:14px;margin:0;}',
+    'html.te-embed #uploadRow .up-head{grid-column:1/-1;font-weight:700;font-size:15px;padding-right:30px;}html.te-embed #uploadRow .up-x{position:absolute;top:8px;right:10px;border:0;background:transparent;color:' + T.faint + ';font-size:16px;cursor:pointer;padding:4px 8px;border-radius:8px;}',
+    'html.te-embed #uploadRow .upload-zone{min-width:0;}',
+    '@media (max-width:640px){html.te-embed.up-open #uploadRow{grid-template-columns:1fr;}}'
+
   ].join('\n');
   (document.head || root).appendChild(css);
 
